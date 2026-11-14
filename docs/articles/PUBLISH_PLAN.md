@@ -15,7 +15,7 @@ and keeps the repos getting stars while the LinkedIn posts amplify each drop.
 | 2 | `02-designer-mode-order-processing.md` | 4869105 — **PUBLISHED** | `ai` `bpmn` `workflowautomation` `opensource` | "AI process designer" |
 | 3 | `03-process-anatomy-design-view.md` | 4869154 — PUBLISHED **Oct 17** (slug `…3dp8`); was taken back to draft, re-synced + re-published 2026-10-25 with two cross-ref fixes | `bpmn` `processdesign` `no-code` `opensource` | "BPMN tooling" |
 | 4 | `04-roles-groups-permissions.md` | 4869664 — **PUBLISHED 2026-10-25** (slug `…1jhe`) | `keycloak` `rbac` `security` `workflowautomation` | "RBAC workflow engine" |
-| 5 | `05-forms-people-actually-fill.md` | 4869665 | `forms` `ux` `i18n` `workflowautomation` | "process forms i18n" |
+| 5 | `05-forms-people-actually-fill.md` | 4869665 — **PUBLISHED 2026-10-25** (slug `…181`; fixed one stale cross-ref: document analysis → article 7) | `forms` `ux` `i18n` `workflowautomation` | "process forms i18n" |
 | 6 | `06-a-day-with-oumma-normal-user.md` | 4869666 | `workflowautomation` `ux` `taskmanagement` `opensource` | "task workflow UX" |
 | 7 | `07-the-ai-that-works-for-you.md` | 4869671 | `ai` `llm` `agenticai` `workflowautomation` | "LLM workflow agent" |
 | 8 | `08-wiring-external-systems-mcp-tools.md` | 4869667 | `mcp` `modelcontextprotocol` `webhooks` `workflowautomation` | "MCP tool workflow" |

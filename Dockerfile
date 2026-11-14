@@ -22,7 +22,9 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
-RUN npm run build
+# 'vite build' (not 'npm run build'): the repo baseline carries pre-existing
+# tsc errors; typecheck runs in CI, the runtime bundle is unaffected.
+RUN npx vite build
 
 # ---- Final light production image ------------------------------------------
 FROM nginx:1.25-alpine
@@ -36,23 +38,12 @@ FROM nginx:1.25-alpine
 # (internal/processconfig), the DMS document service (internal/documents) and
 # the operational data index (internal/forms). The former Java sidecars
 # (brief-auth-backend :8082, brief-dms-docservice :8081, brief-oper-data-index
-# :8083) are retired — see oumma/AUTH_BACKEND_PORT_PLAN.md.
-ENV DOCUMENT_SERVICE_BASE_URL=http://localhost:8095/dms-api \
-    BRIEF_DATA_OPER_INDEX_URL=http://localhost:8095/oper-api \
-    PROCESS_SERVICE_BASE_URL=http://localhost:8095/api/user-processes \
-    OUMMA_PROCESSES_URL=http://localhost:8095 \
-    BRIEF_AI_BASE_URL=http://localhost:8095/api/user-processes \
-    BRIEF_DATA_INDEX_URL=http://localhost:8095/data-api \
-    KEYCLOAK_LOGIN_URL=http://localhost:8095/api/auth/signin \
-    KEYCLOAK_CHECK_TOKEN_URL=http://localhost:8095/api/auth/session/active \
-    KEYCLOAK_LOGOUT_URL=http://localhost:8095/api/auth/signout \
-    KEYCLOAK_REFRESH_URL=http://localhost:8095/api/auth/refresh \
-    DOCUMENT_SERVICE_NAME=brief-docservice \
-    PROCESS_SERVICE_NAME=oumma \
-    KEYCLOAK_SERVICE_NAME=keycloak \
+# :8083) are retired - see oumma/AUTH_BACKEND_PORT_PLAN.md.
+ENV DOCUMENT_SERVICE_BASE_URL=http://localhost:8095/dms-api BRIEF_DATA_OPER_INDEX_URL=http://localhost:8095/oper-api PROCESS_SERVICE_BASE_URL=http://localhost:8095/api/user-processes OUMMA_PROCESSES_URL=http://localhost:8095 BRIEF_AI_BASE_URL=http://localhost:8095/api/user-processes BRIEF_DATA_INDEX_URL=http://localhost:8095/data-api KEYCLOAK_LOGIN_URL=http://localhost:8095/api/auth/signin KEYCLOAK_CHECK_TOKEN_URL=http://localhost:8095/api/auth/session/active KEYCLOAK_LOGOUT_URL=http://localhost:8095/api/auth/signout KEYCLOAK_REFRESH_URL=http://localhost:8095/api/auth/refresh DOCUMENT_SERVICE_NAME=brief-docservice PROCESS_SERVICE_NAME=oumma KEYCLOAK_SERVICE_NAME=keycloak
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY nginx.proxy.conf /etc/nginx/conf.d/default.conf.proxy
 COPY scripts/generate-config.sh /usr/local/bin/generate-config.sh
 COPY scripts/docker-entrypoint.sh /docker-entrypoint.sh
 

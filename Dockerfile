@@ -6,14 +6,18 @@
 
 FROM node:22-alpine AS build
 
-# Optional compile-time fallbacks (runtime window.APP_CONFIG takes precedence)
-ARG VITE_API_BASE_URL=""
-ARG VITE_AUTH_BACKEND_URL=""
-ARG VITE_DMS_URL=""
-ARG VITE_DATA_INDEX_URL=""
-ARG VITE_OPER_DATA_INDEX_URL=""
-ARG VITE_PROCESS_URL=""
-ARG VITE_USER_PROCESSES_URL=""
+# Optional compile-time fallbacks (runtime window.APP_CONFIG takes precedence).
+# Defaults are SAME-ORIGIN paths: in the cluster the web nginx reverse-proxies
+# these prefixes to the engine, so the browser only ever talks to one host.
+# An empty value would break the app (URLs would lose their /api/auth etc.
+# prefix and hit the SPA fallback) — do not pass empty overrides.
+ARG VITE_API_BASE_URL="/api"
+ARG VITE_AUTH_BACKEND_URL="/api/auth"
+ARG VITE_DMS_URL="/dms-api"
+ARG VITE_DATA_INDEX_URL="/data-api"
+ARG VITE_OPER_DATA_INDEX_URL="/oper-api"
+ARG VITE_PROCESS_URL="/processes"
+ARG VITE_USER_PROCESSES_URL="/api/user-processes"
 
 WORKDIR /app
 
